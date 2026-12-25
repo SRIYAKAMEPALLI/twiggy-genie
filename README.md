@@ -1,7 +1,7 @@
 # Twiggy Genie
 **Wish it. Genie finds it.** Order food from any AI assistant over MCP, or from Twiggy's own chat.
 
-Live demo: _add your link here_
+Live demo: https://twiggy-genie-8zo4.onrender.com 
 
 ## Highlights
 - **40 of 40** sample intents pass with **0 constraint violations**.
