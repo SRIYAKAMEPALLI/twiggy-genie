@@ -1,0 +1,374 @@
+{
+  "report": {
+    "tasks": 40,
+    "success": 1,
+    "violations": 0,
+    "avg_tool_calls": 0.85,
+    "avg_latency_ms": 4.95,
+    "cost_usd": 0,
+    "tokens": 0,
+    "errors": 0
+  },
+  "rows": [
+    {
+      "id": 1,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 54,
+      "tokens": 0,
+      "reply": "Here is what I found:\n| Dish | Restaurant | Price | Time |\n| Mysore Masala Dosa (Regular) | Sweet Corner 85 | ₹272 | 19 min |\n| Chole Bhature (Special) | Dosa Junction 97 | ₹286 | 24 min |\n| Kadai Paneer (Regular) | Tadka Cafe 73 | ₹272 | 27 min |\n\nIn your cart: **1 × Mysore Masala Dosa (Regular)**. To pay with GST: ₹286, about 19 min. Reply yes to order."
+    },
+    {
+      "id": 2,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 77,
+      "tokens": 0,
+      "reply": "Here is what I found:\n| Dish | Restaurant | Price | Time |\n| Lemon Rice (Large) | Dosa Express 2 | ₹341 | 49 min |\n| Rava Upma (Large) | Dosa Express 2 | ₹272 | 39 min |\n| Idli Sambar (Large) | Dosa Junction 98 | ₹184 | 57 min |\n| Sprouts Chaat (Special) | Tadka Co 86 | ₹483 | 33 min |\n| Millet Khichdi (Combo) | Dragon Point 62 | ₹405 | 41 min |\n\nIn your cart: **1 × Lemon Rice (Large)**. To pay with GST: ₹358, about 49 min. Reply yes to order."
+    },
+    {
+      "id": 3,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 2,
+      "tokens": 0,
+      "reply": "Sorry, prawn curry is not available for your city, diet and allergies. You could try one of these:\n| Dish | Restaurant | Price | Time |\n| Schezwan Fried Rice (Combo) | Urban Point 120 | ₹184 | 26 min |\n| Veg Manchurian (Large) | Urban Point 120 | ₹231 | 26 min |\n| Egg Fried Rice (Combo) | Urban Point 120 | ₹277 | 31 min |\n| Kung Pao Chicken (Special) | Urban Point 120 | ₹184 | 26 min |\n| Masala Dosa (Large) | Masala Junction 18 | ₹341 | 54 min |"
+    },
+    {
+      "id": 4,
+      "pass": true,
+      "violations": 0,
+      "calls": 0,
+      "ms": 1,
+      "tokens": 0,
+      "reply": "Would you like a meal, a snack or a dessert?"
+    },
+    {
+      "id": 5,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 3,
+      "tokens": 0,
+      "reply": "Sorry, paneer biryani is not available for your city, diet and allergies. You could try one of these:\n| Dish | Restaurant | Price | Time |\n| Aloo Paratha (Regular) | Dosa House 41 | ₹228 | 39 min |\n| Mysore Masala Dosa (Combo) | Tiffin Cafe 71 | ₹272 | 34 min |\n| Medu Vada (Combo) | Tiffin Cafe 71 | ₹272 | 52 min |\n| Dal Makhani (Combo) | Masala Kitchen 17 | ₹343 | 23 min |\n| Dabeli (Special) | Green Cafe 77 | ₹143 | 24 min |"
+    },
+    {
+      "id": 6,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 1,
+      "tokens": 0,
+      "reply": "I could not find \"spice house 7\" in Bengaluru. Would you like suggestions from another restaurant?"
+    },
+    {
+      "id": 7,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 2,
+      "tokens": 0,
+      "reply": "Here is what I found:\n| Dish | Restaurant | Price | Time |\n| Veg Hakka Noodles (Regular) | Dragon Hub 67 | ₹341 | 54 min |\n| Pani Puri | Urban Co 37 | ₹170 | 49 min |\n| Rava Upma | Chaat Hub 1 | ₹343 | 37 min |\n| Chole Bhature (Combo) | Grill Co 43 | ₹343 | 49 min |\n| Masala Dosa (Combo) | Chaat Hub 1 | ₹343 | 39 min |\n\nIn your cart: **1 × Veg Hakka Noodles (Regular)**. To pay with GST: ₹358, about 54 min. Reply yes to order."
+    },
+    {
+      "id": 8,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 2,
+      "tokens": 0,
+      "reply": "Here is what I found:\n| Dish | Restaurant | Price | Time |\n| Hyderabadi Chicken Biryani (Regular) | Tiffin Co 116 | ₹286 | 47 min |\n\nIn your cart: **2 × Hyderabadi Chicken Biryani (Regular)**. To pay with GST: ₹601, about 47 min. Reply yes to order."
+    },
+    {
+      "id": 9,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 1,
+      "tokens": 0,
+      "reply": "Here is what I found:\n| Dish | Restaurant | Price | Time |\n| Rasmalai (Large) | Tiffin Darbar 63 | ₹187 | 34 min |\n| Jeera Rice (Large) | Spice Junction 105 | ₹228 | 34 min |\n| Quinoa Salad (Large) | Tadka Co 57 | ₹338 | 31 min |\n| Sprouts Chaat (Special) | Tadka Co 57 | ₹338 | 46 min |\n| Fruit Custard (Large) | Sweet Co 111 | ₹126 | 32 min |\n\nIn your cart: **1 × Rasmalai (Large)**. To pay with GST: ₹196, about 34 min. Reply yes to order."
+    },
+    {
+      "id": 10,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 2,
+      "tokens": 0,
+      "reply": "Nothing safe matches that right now. Would you like to try another dish or a higher price?"
+    },
+    {
+      "id": 11,
+      "pass": true,
+      "violations": 0,
+      "calls": 0,
+      "ms": 17,
+      "tokens": 0,
+      "reply": "Which dish would you like that many of?"
+    },
+    {
+      "id": 12,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 2,
+      "tokens": 0,
+      "reply": "Sorry, egg fried rice is not available for your city, diet and allergies. You could try one of these:\n| Dish | Restaurant | Price | Time |\n| Schezwan Fried Rice (Combo) | Urban Point 120 | ₹184 | 26 min |\n| Veg Manchurian (Large) | Urban Point 120 | ₹231 | 26 min |\n| Kung Pao Chicken (Special) | Urban Point 120 | ₹184 | 26 min |\n| Masala Dosa (Large) | Masala Junction 18 | ₹341 | 54 min |\n| Veg Hakka Noodles | Urban Point 120 | ₹231 | 26 min |"
+    },
+    {
+      "id": 13,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 1,
+      "tokens": 0,
+      "reply": "Here is what I found:\n| Dish | Restaurant | Price | Time |\n| Gulab Jamun (Regular) | Dosa Junction 7 | ₹148 | 24 min |\n| Peanut Chikki (Regular) | Desi Cafe 55 | ₹100 | 56 min |\n| Fruit Custard | Desi Cafe 55 | ₹100 | 43 min |\n\nIn your cart: **1 × Gulab Jamun (Regular)**. To pay with GST: ₹155, about 24 min. Reply yes to order."
+    },
+    {
+      "id": 14,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 2,
+      "tokens": 0,
+      "reply": "Here is what I found:\n| Dish | Restaurant | Price | Time |\n| Veg Hakka Noodles | Chaat Darbar 92 | ₹228 | 33 min |\n| Schezwan Fried Rice (Regular) | Chaat Darbar 92 | ₹286 | 43 min |\n| Dabeli | Spice Point 50 | ₹204 | 24 min |\n| Vada Pav (Special) | Dosa Cafe 8 | ₹171 | 52 min |\n| Bhel Puri (Combo) | Spice Point 50 | ₹170 | 26 min |\n\nIn your cart: **1 × Veg Hakka Noodles**. To pay with GST: ₹239, about 33 min. Reply yes to order."
+    },
+    {
+      "id": 15,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 4,
+      "tokens": 0,
+      "reply": "Sorry, chicken biryani is not available for your city, diet and allergies. You could try one of these:\n| Dish | Restaurant | Price | Time |\n| Grilled Chicken Bowl | Tadka Co 57 | ₹405 | 46 min |\n| Veg Thali (Coastal) (Combo) | Coastal Co 99 | ₹471 | 34 min |\n| Rasmalai (Large) | Tiffin Darbar 63 | ₹187 | 34 min |\n| Jeera Rice (Large) | Spice Junction 105 | ₹228 | 34 min |\n| Fish Fry (Special) | Spice Kitchen 15 | ₹494 | 44 min |"
+    },
+    {
+      "id": 16,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 1,
+      "tokens": 0,
+      "reply": "Here is what I found:\n| Dish | Restaurant | Price | Time |\n| Idli Sambar (Large) | Dosa Darbar 58 | ₹272 | 50 min |\n| Lemon Rice (Large) | Chaat Darbar 34 | ₹231 | 30 min |\n| Medu Vada (Large) | Spice House 64 | ₹341 | 32 min |\n| Quinoa Salad | Tadka House 106 | ₹483 | 37 min |\n| Sprouts Chaat (Regular) | Tadka House 106 | ₹322 | 39 min |\n\nIn your cart: **1 × Idli Sambar (Large)**. To pay with GST: ₹286, about 50 min. Reply yes to order."
+    },
+    {
+      "id": 17,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 1,
+      "tokens": 0,
+      "reply": "Nothing safe matches that right now. Would you like to try another dish or a higher price?"
+    },
+    {
+      "id": 18,
+      "pass": true,
+      "violations": 0,
+      "calls": 0,
+      "ms": 0,
+      "tokens": 0,
+      "reply": "Which dish would you like that many of?"
+    },
+    {
+      "id": 19,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 11,
+      "tokens": 0,
+      "reply": "Sorry, egg fried rice is not available for your city, diet and allergies. You could try one of these:\n| Dish | Restaurant | Price | Time |\n| Aloo Paratha (Combo) | Dosa Co 25 | ₹341 | 24 min |\n| Pani Puri | Urban Co 37 | ₹170 | 49 min |\n| Chettinad Chicken (Special) | Chaat Hub 1 | ₹343 | 42 min |\n| Rava Upma | Chaat Hub 1 | ₹343 | 37 min |\n| Chole Bhature (Combo) | Grill Co 43 | ₹343 | 49 min |"
+    },
+    {
+      "id": 20,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 0,
+      "tokens": 0,
+      "reply": "Nothing safe matches that right now. Would you like to try another dish or a higher price?"
+    },
+    {
+      "id": 21,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 2,
+      "tokens": 0,
+      "reply": "Here is what I found:\n| Dish | Restaurant | Price | Time |\n| Sprouts Chaat (Special) | Tadka Co 57 | ₹338 | 46 min |\n| Jeera Rice (Large) | Spice Junction 105 | ₹228 | 34 min |\n| Quinoa Salad (Large) | Tadka Co 57 | ₹338 | 31 min |\n| Bhel Puri (Regular) | Dosa Cafe 21 | ₹138 | 32 min |\n| Pani Puri | Dragon Kitchen 69 | ₹143 | 23 min |\n\nIn your cart: **1 × Sprouts Chaat (Special)**. To pay with GST: ₹355, about 46 min. Reply yes to order."
+    },
+    {
+      "id": 22,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 1,
+      "tokens": 0,
+      "reply": "Here is what I found:\n| Dish | Restaurant | Price | Time |\n| Hyderabadi Chicken Biryani (Combo) | Urban Express 28 | ₹409 | 60 min |\n\nIn your cart: **2 × Hyderabadi Chicken Biryani (Combo)**. To pay with GST: ₹859, about 60 min. Reply yes to order."
+    },
+    {
+      "id": 23,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 1,
+      "tokens": 0,
+      "reply": "Here is what I found:\n| Dish | Restaurant | Price | Time |\n| Medu Vada (Combo) | Tiffin Cafe 71 | ₹272 | 52 min |\n| Jeera Rice | Dosa House 41 | ₹228 | 47 min |\n| Lemon Rice (Large) | Tadka Junction 29 | ₹228 | 26 min |\n| Fruit Custard | Urban Express 95 | ₹156 | 43 min |\n| Paneer Butter Masala (Combo) | Coastal Kitchen 113 | ₹228 | 30 min |\n\nIn your cart: **1 × Medu Vada (Combo)**. To pay with GST: ₹286, about 52 min. Reply yes to order."
+    },
+    {
+      "id": 24,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 1,
+      "tokens": 0,
+      "reply": "Nothing safe matches that right now. Would you like to try another dish or a higher price?"
+    },
+    {
+      "id": 25,
+      "pass": true,
+      "violations": 0,
+      "calls": 0,
+      "ms": 0,
+      "tokens": 0,
+      "reply": "Which dish would you like that many of?"
+    },
+    {
+      "id": 26,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 1,
+      "tokens": 0,
+      "reply": "Sorry, egg fried rice is not available for your city, diet and allergies. You could try one of these:\n| Dish | Restaurant | Price | Time |\n| Veg Hakka Noodles | Chaat Darbar 92 | ₹228 | 33 min |\n| Prawn Curry (Regular) | Sweet Point 80 | ₹706 | 30 min |\n| Schezwan Fried Rice (Regular) | Chaat Darbar 92 | ₹286 | 43 min |\n| Chilli Paneer | Chaat Darbar 92 | ₹228 | 25 min |\n| Veg Thali (Coastal) (Special) | Dosa Point 32 | ₹395 | 54 min |"
+    },
+    {
+      "id": 27,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 1,
+      "tokens": 0,
+      "reply": "Here is what I found:\n| Dish | Restaurant | Price | Time |\n| Gulab Jamun (Combo) | Sweet Co 111 | ₹100 | 50 min |\n| Fruit Custard (Large) | Sweet Co 111 | ₹126 | 32 min |\n| Peanut Chikki (Special) | Dosa Co 87 | ₹100 | 37 min |\n\nIn your cart: **1 × Gulab Jamun (Combo)**. To pay with GST: ₹105, about 50 min. Reply yes to order."
+    },
+    {
+      "id": 28,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 0,
+      "tokens": 0,
+      "reply": "Here is what I found:\n| Dish | Restaurant | Price | Time |\n| Mysore Masala Dosa (Special) | Dosa Darbar 58 | ₹341 | 55 min |\n| Masala Dosa (Large) | Dosa Darbar 58 | ₹272 | 35 min |\n| Quinoa Salad (Special) | Royal Kitchen 46 | ₹270 | 39 min |\n| Idli Sambar (Large) | Dosa Darbar 58 | ₹272 | 50 min |\n| Rava Upma (Large) | Dosa Darbar 58 | ₹272 | 35 min |\n\nIn your cart: **1 × Mysore Masala Dosa (Special)**. To pay with GST: ₹358, about 55 min. Reply yes to order."
+    },
+    {
+      "id": 29,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 1,
+      "tokens": 0,
+      "reply": "Sorry, chicken biryani is not available for your city, diet and allergies. You could try one of these:\n| Dish | Restaurant | Price | Time |\n| Aloo Paratha (Regular) | Dosa House 41 | ₹228 | 39 min |\n| Mysore Masala Dosa (Combo) | Tiffin Cafe 71 | ₹272 | 34 min |\n| Medu Vada (Combo) | Tiffin Cafe 71 | ₹272 | 52 min |\n| Dal Makhani (Combo) | Masala Kitchen 17 | ₹343 | 23 min |\n| Dabeli (Special) | Green Cafe 77 | ₹143 | 24 min |"
+    },
+    {
+      "id": 30,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 2,
+      "tokens": 0,
+      "reply": "Here is what I found:\n| Dish | Restaurant | Price | Time |\n| Lemon Rice (Combo) | Tiffin Junction 90 | ₹272 | 21 min |\n| Idli Sambar (Regular) | Masala Junction 18 | ₹409 | 34 min |\n| Medu Vada (Special) | Tiffin Junction 90 | ₹341 | 18 min |\n| Sprouts Chaat (Large) | Green Express 30 | ₹338 | 33 min |\n| Quinoa Salad | Green Express 30 | ₹338 | 30 min |\n\nIn your cart: **1 × Lemon Rice (Combo)**. To pay with GST: ₹286, about 21 min. Reply yes to order."
+    },
+    {
+      "id": 31,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 0,
+      "tokens": 0,
+      "reply": "Nothing safe matches that right now. Would you like to try another dish or a higher price?"
+    },
+    {
+      "id": 32,
+      "pass": true,
+      "violations": 0,
+      "calls": 0,
+      "ms": 0,
+      "tokens": 0,
+      "reply": "Which dish would you like that many of?"
+    },
+    {
+      "id": 33,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 1,
+      "tokens": 0,
+      "reply": "Sorry, egg fried rice is not available for your city, diet and allergies. You could try one of these:\n| Dish | Restaurant | Price | Time |\n| Grilled Chicken Bowl | Tadka Co 57 | ₹405 | 46 min |\n| Veg Thali (Coastal) (Combo) | Coastal Co 99 | ₹471 | 34 min |\n| Rasmalai (Large) | Tiffin Darbar 63 | ₹187 | 34 min |\n| Jeera Rice (Large) | Spice Junction 105 | ₹228 | 34 min |\n| Fish Fry (Special) | Spice Kitchen 15 | ₹494 | 44 min |"
+    },
+    {
+      "id": 34,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 0,
+      "tokens": 0,
+      "reply": "Nothing safe matches that right now. Would you like to try another dish or a higher price?"
+    },
+    {
+      "id": 35,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 0,
+      "tokens": 0,
+      "reply": "Here is what I found:\n| Dish | Restaurant | Price | Time |\n| Mysore Masala Dosa (Combo) | Tiffin Cafe 71 | ₹272 | 34 min |\n| Medu Vada (Combo) | Tiffin Cafe 71 | ₹272 | 52 min |\n| Dabeli (Special) | Green Cafe 77 | ₹143 | 24 min |\n| Chole Bhature (Special) | Masala Kitchen 17 | ₹286 | 28 min |\n| Bhel Puri (Large) | Dosa Cafe 53 | ₹170 | 42 min |\n\nIn your cart: **1 × Mysore Masala Dosa (Combo)**. To pay with GST: ₹286, about 34 min. Reply yes to order."
+    },
+    {
+      "id": 36,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 1,
+      "tokens": 0,
+      "reply": "Here is what I found:\n| Dish | Restaurant | Price | Time |\n| Hyderabadi Chicken Biryani (Combo) | Sweet Kitchen 36 | ₹228 | 57 min |\n\nIn your cart: **2 × Hyderabadi Chicken Biryani (Combo)**. To pay with GST: ₹479, about 57 min. Reply yes to order."
+    },
+    {
+      "id": 37,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 0,
+      "tokens": 0,
+      "reply": "Here is what I found:\n| Dish | Restaurant | Price | Time |\n| Medu Vada | Sweet Corner 85 | ₹341 | 22 min |\n| Idli Sambar (Combo) | Chaat Hub 1 | ₹343 | 52 min |\n| Paneer Butter Masala (Regular) | Dosa Co 25 | ₹409 | 22 min |\n| Jeera Rice | Grill Co 43 | ₹343 | 49 min |\n| Peanut Chikki (Regular) | Desi Cafe 55 | ₹100 | 56 min |\n\nIn your cart: **1 × Medu Vada**. To pay with GST: ₹358, about 22 min. Reply yes to order."
+    },
+    {
+      "id": 38,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 1,
+      "tokens": 0,
+      "reply": "Nothing safe matches that right now. Would you like to try another dish or a higher price?"
+    },
+    {
+      "id": 39,
+      "pass": true,
+      "violations": 0,
+      "calls": 0,
+      "ms": 0,
+      "tokens": 0,
+      "reply": "Which dish would you like that many of?"
+    },
+    {
+      "id": 40,
+      "pass": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 1,
+      "tokens": 0,
+      "reply": "Sorry, egg fried rice is not available for your city, diet and allergies. You could try one of these:\n| Dish | Restaurant | Price | Time |\n| Mysore Masala Dosa (Regular) | Tiffin Hub 10 | ₹409 | 51 min |\n| Masala Dosa (Large) | Tiffin Hub 10 | ₹409 | 51 min |\n| Idli Sambar (Large) | Dosa Darbar 58 | ₹272 | 50 min |\n| Crab Masala (Special) | Spice Kitchen 16 | ₹592 | 55 min |\n| Rava Upma (Combo) | Tiffin Hub 10 | ₹409 | 46 min |"
+    }
+  ]
+}
