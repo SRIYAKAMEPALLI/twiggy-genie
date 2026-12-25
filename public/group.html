@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Twiggy Genie group order</title>
+<style>body{font:16px system-ui;background:#0f3d2e;margin:0;padding:16px}main{max-width:520px;margin:auto;background:#fffaf0;border-radius:20px;padding:20px}button,input{font:inherit;padding:10px 16px;border-radius:99px;border:2px solid #ffb627;margin:4px 0}button{background:#ffb627;cursor:pointer}</style>
+<main><h1>Join the group order</h1><input id="a" placeholder="Your allergies: peanut,dairy"> <button id="show">Show dishes</button><p id="msg" role="status"></p><div id="list"></div></main>
+<script>
+const code = location.hash.slice(1), $ = id => document.getElementById(id);
+const call = async body => (await fetch('/api/group/' + code, { method: 'POST', body: JSON.stringify(body) })).json();
+$('show').onclick = async () => {
+  const allergens = $('a').value.toLowerCase().split(',').map(s => s.trim()).filter(Boolean);
+  const r = await call({ allergens });
+  $('msg').textContent = r.error || 'Tap a dish to add it.';
+  $('list').replaceChildren(...(r.results || []).map(d => Object.assign(document.createElement('button'), { textContent: `${d.name}, ₹${d.price}`, onclick: async () => { const x = await call({ allergens, dish_id: d.dish_id }); $('msg').textContent = x.error || d.name + ' added'; } })));
+};
+</script>

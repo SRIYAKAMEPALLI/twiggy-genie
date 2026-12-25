@@ -1,0 +1,306 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Twiggy Genie</title><link rel="icon" href="/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--leaf:#0f3d2e;--gold:#ffb627;--chili:#c7361f;--rice:#fffaf0;--ink:#1d2b24}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font:16px/1.5 Mukta,sans-serif;color:var(--ink);background:var(--leaf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23fff' stroke-opacity='.09' stroke-width='2'%3E%3Cpath d='M15 45Q45 5 80 25Q55 65 15 45L65 30M75 80q30 0 30 30q-25 0-30-30q0-8-8-10'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:'Baloo 2',sans-serif;margin:0;line-height:1.2}h1{font-size:clamp(34px,7vw,56px);color:var(--gold)}
+input,select,button{font:inherit;border-radius:99px;border:2px solid #dbe5cc;padding:10px 18px;background:#fff;color:var(--ink);min-width:0}
+input:focus,select:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 4px #ffb62740}button{cursor:pointer;font-weight:600}button:focus-visible{outline:3px solid var(--chili)}
+.go{background:var(--gold);border-color:var(--gold)}
+#auth{max-width:440px;margin:6vh auto;padding:16px;text-align:center}#auth h1+p{color:var(--rice);font-size:20px}
+.panel{background:var(--rice);border-radius:24px;padding:20px;margin-bottom:16px}#who{display:grid;gap:10px;text-align:left}
+#app{max-width:1150px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
+header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;color:var(--rice);gap:8px}header h1{font-size:34px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 12px #0f3d2e1f;transition:transform .2s}.card:hover{transform:translateY(-4px)}
+.pic{font-size:52px;text-align:center;background:linear-gradient(135deg,#ffe3a3,#ffc4a8)}.card div:last-child{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}.card small{opacity:.7}.card button{margin-top:auto}
+.bar{display:flex;gap:6px;border:2px solid var(--leaf);background:#fff;border-radius:99px;padding:6px}.bar input{flex:1;border:0;box-shadow:none}
+#mic{width:46px;height:46px;flex:none;padding:0;display:grid;place-items:center;color:var(--leaf);border-color:transparent;box-shadow:0 1px 6px #0003}#mic.live{background:var(--chili);color:#fff}.on{background:var(--leaf);color:#fff;border-color:var(--leaf)}#mic.live{animation:pulse 1s infinite}@keyframes pulse{50%{box-shadow:0 0 0 12px #c7361f33}}
+#log{max-height:320px;overflow:auto}#log p{white-space:pre-wrap;background:#eef3e4;padding:10px 14px;border-radius:16px;width:fit-content;max-width:90%}#log .me{background:var(--leaf);color:#fff;margin-left:auto}#log .tool{background:none;padding:0;font-size:13px;opacity:.6}
+aside{position:sticky;top:16px}.line{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}.line button{padding:0 11px}
+.steps{list-style:none;padding:0}.steps li{opacity:.35}.steps li.done{opacity:1;font-weight:600}
+@media(max-width:800px){#app{grid-template-columns:1fr}aside{position:static}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.pic{height:130px;display:grid;place-items:center;position:relative;overflow:hidden}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pic button{position:absolute;top:8px;right:8px;z-index:1;width:34px;height:34px;padding:0;font-size:18px;color:var(--chili)}
+dialog{width:min(800px,92vw);border:0;border-radius:24px;background:var(--rice)}footer{color:#fffaf0b0;text-align:center;font-size:13px;padding:16px}footer a{color:inherit}#jump{display:none}
+@media(max-width:800px){#jump:not(:empty){display:block;position:fixed;bottom:12px;left:16px;right:16px;background:var(--gold);color:var(--ink);text-align:center;padding:12px;border-radius:99px;font-weight:600}}
+#extra{display:grid;gap:10px}#authmsg{color:var(--chili);text-align:center}
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:9;background:var(--gold);color:var(--ink);padding:10px 22px;border-radius:99px;font-weight:600;box-shadow:0 4px 16px #0006;width:max-content;max-width:90vw}
+footer{grid-column:1/-1}
+.line>span:last-child{white-space:nowrap;flex:none}.card select{width:100%;font-size:13px;padding:6px 8px}
+table{border-collapse:collapse;width:100%}td{border:1px solid #cdd9bd;padding:4px 8px}tr:first-child{font-weight:600}
+</style>
+<section id="auth"><img src="/logo.svg" alt="" width="110"><h1>Twiggy Genie</h1><p>Wish it. Genie finds it.</p>
+<form id="who" class="panel"><div class="row"><button type="button" id="tabin" class="on">Log in</button><button type="button" id="tabup">Create account</button></div><input id="email" type="email" placeholder="Email" aria-label="Email" required><input id="password" type="password" placeholder="Password (8+ characters)" aria-label="Password" required>
+<div id="extra" hidden><input id="address" placeholder="Delivery address" aria-label="Address"><label for="budget">Usual budget per order (₹)</label><input id="budget" type="number" min="1" value="500">
+<select id="city" aria-label="City"><option>Bengaluru<option>Mumbai<option>Delhi<option>Hyderabad<option>Chennai<option>Pune</select>
+<select id="diet" aria-label="Diet"><option>veg<option>jain<option>eggetarian<option>nonveg</select>
+<input id="allergens" placeholder="Allergies: peanut,dairy" aria-label="Allergies">
+</div><button class="go" id="submit">Log in</button><b id="authmsg" role="alert"></b></form></section>
+<div id="app" hidden><header><h1><img src="/logo.svg" alt="" width="44" style="vertical-align:middle"> Twiggy Genie</h1><button id="out">Log out</button></header>
+<main><section class="panel"><h2>What are you craving?</h2><div id="log" aria-live="polite"></div>
+<form id="send" class="bar"><input id="text" placeholder="Search for dishes, restaurants or cravings" aria-label="Message"><button type="button" id="mic" aria-label="Speak your order"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></button><button class="go">Send</button></form></section>
+<section class="panel"><h2 id="hello"></h2><small id="weather"></small><div class="row" id="cats"></div>
+<div class="row"><select id="price" aria-label="Price"><option value="">Any price<option value="150">Under ₹150<option value="300">Under ₹300<option value="500">Under ₹500</select><select id="eta" aria-label="Delivery time"><option value="">Any time<option value="30">In 30 min<option value="45">In 45 min</select><select id="sort" aria-label="Sort"><option value="">Top rated<option value="price">Cheapest<option value="eta_minutes">Fastest</select><button id="veg">🥬 Veg only</button><button id="group">👥 Group order</button><button id="favs">♥ Favourites</button><button id="usual" hidden>⭐ My usual</button></div>
+<div class="cards" id="picks"></div></section>
+</main>
+<aside class="panel" id="cartbox"><h2>🛒 Your cart</h2><div id="cart"></div><div id="order" aria-live="polite"></div></aside></div><dialog id="menu"><h2 id="mname"></h2><div class="cards" id="mitems"></div><form method="dialog"><button>Close</button></form></dialog><a id="jump" href="#cartbox"></a><div id="toast" role="status" hidden></div>
+<script>
+// App state: login token and what the user is browsing.
+let token = sessionStorage.getItem('t'), busy = false, spoken = false, query = '', timer;
+const $ = id => document.getElementById(id);
+const el = (tag, text = '', props = {}) => Object.assign(document.createElement(tag), { textContent: text, ...props });
+// Small helpers: DOM, requests and MCP tool calls (the same tools assistants use).
+const post = (url, body) => fetch(url, { method: 'POST', headers: token ? { authorization: 'Bearer ' + token } : {}, body: JSON.stringify(body) });
+async function tool(name, args = {}) {
+  const { result, error } = await (await post('/mcp', { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } })).json();
+  if (!result) throw new Error(error?.message || error || 'Please log in again.');
+  if (result.isError) throw new Error(result.content[0].text);
+  return result.structuredContent;
+}
+// Chat bubbles, pop-up messages and login/signup tabs.
+const say = (text, cls = '') => {
+  const p = el('p', '', { className: cls });
+  const bold = t => String(t).split('**').map((s, i) => el(i % 2 ? 'strong' : 'span', s));
+  let table;
+  for (const line of String(text).split('\n')) {
+    if (!line.trim().startsWith('|')) { table = null; p.append(...bold(line + '\n')); continue; }
+    if (/^[\s|:-]+$/.test(line)) continue;
+    if (!table) p.append(table = el('table'));
+    const row = table.insertRow();
+    for (const value of line.trim().slice(1, -1).split('|')) row.insertCell().append(...bold(value.trim()));
+  }
+  $('log').append(p); $('log').scrollTop = $('log').scrollHeight;
+};
+let hide, mode = 'login';
+const toast = (text, ms = 3000) => { $('toast').textContent = text; $('toast').hidden = false; clearTimeout(hide); hide = setTimeout(() => $('toast').hidden = true, ms); };
+const safely = fn => async (...a) => { try { await fn(...a); } catch (e) { toast(e.message); } };
+const setMode = m => { mode = m; $('extra').hidden = m === 'login'; $('submit').textContent = m === 'login' ? 'Log in' : 'Create account'; $('tabin').classList.toggle('on', m === 'login'); $('tabup').classList.toggle('on', m === 'signup'); $('authmsg').textContent = ''; };
+const icon = n => [[/biryani|rice/i,'🍚'],[/pizza/i,'🍕'],[/burger/i,'🍔'],[/dosa|idli|uttapam/i,'🥞'],[/noodle|chow/i,'🍜'],[/paneer|curry|masala/i,'🍛'],[/ice|kulfi|jamun|cake|halwa|sweet/i,'🍨'],[/roll|wrap|pav/i,'🌯'],[/lassi|shake|juice|tea|coffee/i,'🥤']].find(([r]) => r.test(n))?.[1] || '🍽️';
+
+// Dish name to Wikipedia article: each card shows that article's lead photo.
+const WIKI = [['noodle','Chow mein|Lo mein'],['schezwan|fried rice','Fried rice'],['hyderabadi','Hyderabadi biryani'],['biryani','Biryani|Hyderabadi biryani'],['mysore','Dosa'],['masala dosa','Masala dosa|Dosa'],['idli','Idli'],['vada pav','Vada pav'],['medu','Medu vada'],['pav bhaji','Pav bhaji'],['pani puri','Panipuri'],['bhel','Bhelpuri'],['dabeli','Dabeli'],['chole','Chole bhature'],['paratha','Paratha'],['butter chicken','Butter chicken'],['chettinad','Chettinad cuisine'],['kathi','Kati roll'],['chilli paneer','Chilli paneer'],['kadai','Kadai paneer'],['butter masala','Paneer makhani'],['tikka','Paneer tikka'],['brownie','Chocolate brownie'],['custard','Custard'],['gulab','Gulab jamun'],['rasmalai','Ras malai'],['chikki','Chikki'],['dal','Dal makhani'],['fish','Fried fish'],['prawn','Prawn curry'],['crab','Chilli crab'],['rogan','Rogan josh'],['kung','Kung Pao chicken'],['manchurian','Gobi manchurian'],['khichdi','Khichdi'],['upma','Upma'],['lemon rice','Lemon rice'],['jeera','Jeera rice'],['grilled','Grilled chicken'],['thali','Thali']];
+const photos = new Map(), shown = new Set();
+const lookup = title => {
+  if (!photos.has(title)) photos.set(title, fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(title)).then(r => r.json()).then(j => j.thumbnail?.source).catch(() => null));
+  return photos.get(title);
+};
+// Each dish gets its own photo: our file, else Wikipedia, else a Wikimedia Commons search.
+const assigned = new Map();
+const PINNED = { 'Chilli Paneer': ['Chilly_Paneer_01.jpg', 'Home_made_Paneer_Chilli.jpg'], 'Mysore Masala Dosa': ['MTR_Masala_Dosa.JPG', 'Dosa_Classic.jpg'] };
+const SEARCH = { 'Quinoa Salad': 'intitle:quinoa intitle:salad', 'Sprouts Chaat': 'intitle:sprouts intitle:salad' };
+async function findPhoto(base, titles) {
+  // The Chilli paneer article photo was rejected, so that dish uses the search only.
+  for (const title of /chilli paneer/i.test(base) ? [] : titles) {
+    const src = await lookup(title);
+    if (src && !shown.has(src)) return src;
+  }
+  const url = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url&iiurlwidth=400&gsrsearch=' + encodeURIComponent((SEARCH[base] || base) + ' filetype:bitmap');
+  const pages = Object.values((await (await fetch(url)).json()).query?.pages || {}).sort((a, b) => a.index - b.index);
+  return pages.map(p => p.imageinfo?.[0].thumburl).find(src => src && !shown.has(src));
+}
+function picture(name) {
+  const base = name.replace(/ \(.*\)/, ''), box = el('div', icon(name), { className: 'pic' });
+  const titles = WIKI.find(([k]) => new RegExp(k, 'i').test(base))?.[1].split('|') || [];
+  const img = el('img', '', { alt: base, src: '/images/' + base.toLowerCase().replaceAll(' ', '-') + '.jpg' });
+  let pinned = 0;
+  img.onerror = async () => {
+    const file = PINNED[base]?.[pinned++];
+    if (file) return void (img.src = `https://commons.wikimedia.org/wiki/Special:FilePath/${file}?width=400`);
+    img.remove();
+    if (!assigned.has(base)) assigned.set(base, findPhoto(base, titles).then(src => { if (src) shown.add(src); return src; }).catch(() => null));
+    const src = await assigned.get(base);
+    if (src) box.append(el('img', '', { alt: base, src }));
+  };
+  box.append(img);
+  return box;
+}
+// One card per dish, so a photo is never repeated in a list.
+const unique = list => [...new Map(list.map(d => [d.name.replace(/ \(.*\)/, ''), d]).reverse()).values()].reverse();
+const key = k => k + ':' + $('email').value;
+const saved = k => JSON.parse(localStorage.getItem(key(k)) || '[]');
+const keep = (k, v) => localStorage.setItem(key(k), JSON.stringify(v));
+// A dish card with favourite, menu link and add button.
+function card(first, offers = [first]) {
+  let d = first;
+  const name = d.name.replace(/ \(.*\)/, ''), box = el('article', '', { className: 'card' }), body = el('div'), pic = picture(d.name);
+  pic.append(el('button', saved('favs').includes(name) ? '♥' : '♡', { title: 'Favourite', onclick: e => { const f = saved('favs'), on = f.includes(name); keep('favs', on ? f.filter(n => n !== name) : [...f, name]); e.target.textContent = on ? '♡' : '♥'; toast(on ? 'Removed from favourites' : 'Saved to favourites'); if (onlyFavs) load(); } }));
+  const place = el('small', '', { style: 'cursor:pointer;text-decoration:underline', onclick: () => openMenu(d) }), info = el('small');
+  const button = el('button', '', { className: 'go add', onclick: async () => { $('menu').close(); await add(d.dish_id, 1); } });
+  const show = () => { place.textContent = d.restaurant + ' (see menu)'; info.textContent = `★ ${d.rating}, ${d.eta_minutes} min, ${d.cuisine}`; button.textContent = `Add ₹${d.price}`; };
+  const pick = el('select', '', { onchange: () => { d = offers[pick.value]; show(); } });
+  pick.append(...offers.map((o, i) => el('option', `${o.restaurant}: ${o.name} ₹${o.price}`, { value: i })));
+  body.append(el('strong', offers.length > 1 ? name : d.name), place, info, ...(offers.length > 1 ? [pick] : []), button);
+  show();
+  box.append(pic, body);
+  return box;
+}
+const openMenu = safely(async d => {
+  const { results } = await tool('get_menu', { restaurant_id: d.restaurant_id });
+  $('mname').textContent = d.restaurant; $('mitems').replaceChildren(...unique(results).map(d => card(d))); $('menu').showModal();
+});
+let onlyFavs = false;
+// Every dish name available to this user is listed; each card offers all its restaurants and sizes.
+const CATS = { All: /./, Biryani: /biryani/i, Paneer: /paneer/i, Dosa: /dosa/i, Noodles: /noodle/i, Rice: /rice|khichdi/i, Chicken: /chicken/i, Chaat: /chaat|puri|pav|dabeli/i, Sweets: /jamun|rasmalai|brownie|custard|chikki/i };
+const load = safely(async () => {
+  const { results, elsewhere } = await api('/api/catalog'), favs = saved('favs');
+  const price = +$('price').value || Infinity, eta = +$('eta').value || Infinity, veg = $('veg').classList.contains('on');
+  const fit = results.filter(d => d.price <= price && d.eta_minutes <= eta && (!veg || d.veg_type === 'veg') && (!onlyFavs || favs.includes(d.name.replace(/ \(.*\)/, ''))));
+  const cats = Object.keys(CATS);
+  if (!cats.includes(query)) query = 'All';
+  $('cats').replaceChildren(...cats.map(k => el('button', `${k === 'All' ? '✨' : icon(k)} ${k}`, { className: k === query ? 'on' : '', onclick: () => { query = k; load(); } })));
+  const by = $('sort').value;
+  fit.sort((a, b) => by ? a[by] - b[by] : b.rating - a.rating);
+  const groups = new Map();
+  for (const d of fit.filter(d => CATS[query].test(d.name))) {
+    const name = d.name.replace(/ \(.*\)/, '');
+    groups.set(name, [...(groups.get(name) || []), d]);
+  }
+  $('picks').replaceChildren(...[...groups.values()].map(offers => card(offers[0], offers)));
+  const plain = !onlyFavs && !veg && price === Infinity && eta === Infinity;
+  const here = new Set(results.map(d => d.name.replace(/ \(.*\)/, '')));
+  const away = plain ? elsewhere.filter(n => !here.has(n) && CATS[query].test(n)) : [];
+  $('picks').append(...away.map(name => {
+    const box = el('article', '', { className: 'card' }), body = el('div');
+    body.append(el('strong', name), el('small', 'Not served in your city right now'));
+    box.append(picture(name), body);
+    return box;
+  }));
+  if (!groups.size && !away.length) $('picks').replaceChildren(el('p', onlyFavs ? 'No favourites yet. Tap ♡ on a dish.' : 'No dish fits these filters.'));
+});
+// Add or remove a dish; offers a new cart for another restaurant.
+const add = safely(async (dish_id, quantity) => {
+  const note = () => toast(quantity ? 'Cart updated ✓' : 'Removed from cart');
+  try { draw(await tool('add_to_cart', { dish_id, quantity })); note(); }
+  catch (e) {
+    if (!/one restaurant/.test(e.message) || !confirm('Your cart has food from another restaurant. Start a new cart?')) throw e;
+    for (const i of (await tool('view_cart')).items) await tool('add_to_cart', { dish_id: i.dish_id, quantity: 0 });
+    draw(await tool('add_to_cart', { dish_id, quantity })); note();
+  }
+});
+// Cart and bill.
+function draw(c) {
+  const n = c.items.reduce((s, i) => s + i.quantity, 0);
+  $('jump').textContent = n ? `View cart: ${n} item(s), ₹${c.to_pay}` : '';
+  const rows = c.items.map(i => {
+    const row = el('div', '', { className: 'line' }), ctl = el('span');
+    ctl.append(el('button', '−', { onclick: () => add(i.dish_id, i.quantity - 1) }), ` ${i.quantity} `, el('button', '+', { onclick: () => add(i.dish_id, i.quantity + 1) }));
+    row.append(el('span', `${i.name} (₹${i.price} each)`), ctl);
+    return row;
+  });
+  const bill = (label, value, tag = 'div') => { const r = el(tag, '', { className: 'line' }); r.append(el('span', label), el('span', value)); return r; };
+  $('cart').replaceChildren(...(rows.length ? [...rows, el('hr'), bill('Item total', `₹${c.total}`), bill('GST (5%)', `₹${c.gst}`), bill('Delivery time', `${c.eta_minutes} min`), bill('To pay', `₹${c.to_pay}`, 'h3'), el('button', 'Review order', { className: 'go', onclick: review })] : [el('p', '🍽️ Your plate is empty. Add something tasty.')]));
+}
+// Preview first, then an explicit tap places the order.
+const review = safely(async () => {
+  const p = await tool('preview_order');
+  const yes = el('button', `Yes, place order ₹${p.to_pay}`, { className: 'go' });
+  let sure = !p.needs_high_value_approval;
+  yes.onclick = safely(async () => {
+    if (!sure) { sure = true; toast('Above ₹2,000: tap the button again to confirm', 30000); await tool('place_order', { confirmation_id: p.confirmation_id }).catch(() => {}); yes.textContent = 'Above ₹2,000. Tap again to confirm'; return; }
+    const o = await tool('place_order', { confirmation_id: p.confirmation_id, high_value_approved: p.needs_high_value_approval });
+    localStorage.setItem('usual:' + $('email').value, JSON.stringify(p.items.map(i => [i.dish_id, i.quantity])));
+    $('usual').hidden = false;
+    draw(await tool('view_cart')); track(o.order_id);
+  });
+  $('cart').append(el('p', p.over_budget ? 'This is over your budget.' : 'Check your items, then confirm.'), yes);
+});
+// Poll the order status until delivered.
+function track(order_id) {
+  const names = { PLACED: '🧾 Placed', ACCEPTED: '👍 Accepted', PREPARING: '👨‍🍳 Preparing', OUT_FOR_DELIVERY: '🛵 On the way', DELIVERED: '🎉 Delivered' };
+  const show = status => {
+    const at = Object.keys(names).indexOf(status), list = el('ul', '', { className: 'steps' });
+    list.append(...Object.values(names).map((n, i) => el('li', n, { className: i <= at ? 'done' : '' })));
+    $('order').replaceChildren(el('h3', status === 'CANCELLED' ? 'Order cancelled' : 'Your order'), status === 'CANCELLED' ? '' : list);
+    if (at >= 0 && at < 2) $('order').append(el('button', 'Cancel order', { onclick: safely(async () => { await tool('cancel_order', { order_id }); }) }));
+    };
+  safely(async () => {
+    const res = await fetch('/api/track?order_id=' + order_id, { headers: { authorization: 'Bearer ' + token } });
+    let buf = '';
+    for await (const chunk of res.body.pipeThrough(new TextDecoderStream())) {
+      const events = (buf += chunk).split('\n\n'); buf = events.pop();
+      events.forEach(e => show(JSON.parse(e.slice(5)).status));
+    }
+  })();
+}
+// Open the food page after login.
+function home() {
+  $('auth').hidden = true; $('app').hidden = false;
+  const h = new Date().getHours();
+  $('hello').textContent = h < 11 ? 'Good morning! Breakfast?' : h < 16 ? 'Lunch time! Recommended for you' : h < 19 ? 'Snack o’clock! Try these' : 'Dinner time! Recommended for you';
+  $('usual').hidden = true;
+  api('/api/usual').then(r => $('usual').hidden = !r.usual); weather(); load(); tool('view_cart').then(draw).catch(() => $('out').click());
+}
+// Login or signup.
+$('who').onsubmit = async e => {
+  e.preventDefault(); token = null;
+  const r = await (await post('/api/' + mode, { email: $('email').value, password: $('password').value, address: $('address').value, budget: +$('budget').value, city: $('city').value, diet: $('diet').value, allergens: $('allergens').value.split(',').map(s => s.trim()).filter(Boolean) })).json();
+  if (r.error) return $('authmsg').textContent = r.error === 'wrong email or password' ? 'Wrong email or password. New here? Tap Create account.' : r.error;
+  token = r.token; sessionStorage.setItem('t', token);
+  sessionStorage.setItem('e', $('email').value);
+  home();
+};
+$('tabin').onclick = () => setMode('login');
+$('tabup').onclick = () => setMode('signup');
+$('out').onclick = () => { sessionStorage.clear(); location.reload(); };
+$('price').onchange = $('eta').onchange = $('sort').onchange = load;
+$('veg').onclick = () => { $('veg').classList.toggle('on'); load(); };
+$('favs').onclick = e => { onlyFavs = !onlyFavs; e.target.classList.toggle('on', onlyFavs); if (onlyFavs) { query = 'All'; $('price').value = $('eta').value = ''; $('veg').classList.remove('on'); } load(); };
+const api = async url => (await fetch(url, { headers: { authorization: 'Bearer ' + token } })).json();
+$('usual').onclick = safely(async () => {
+  const { usual } = await api('/api/usual');
+  if (!usual) return toast('No past order to repeat yet');
+  if (confirm(`Your usual from ${usual.restaurant}? ${usual.items.map(i => i.quantity + ' × ' + i.name).join(', ')}`)) for (const i of usual.items) await add(i.dish_id, i.quantity);
+});
+// Weather suggestion from the free Open-Meteo service.
+const weather = safely(async () => {
+  const me = await api('/api/me');
+  $('weather').textContent = `${me.city}: ${new Date().getHours() < 16 ? 'a filling meal for the day?' : 'something comforting this evening?'}`;
+  const { current } = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${me.lat}&longitude=${me.lng}&current=temperature_2m,precipitation`)).json();
+  const idea = current.precipitation > 0 ? 'Rainy: something hot and spicy?' : current.temperature_2m > 30 ? 'Hot day: something light or a cool dessert?' : 'Pleasant weather: enjoy your favourite.';
+  $('weather').textContent = `${me.city}, ${Math.round(current.temperature_2m)}°C. ${idea}`;
+});
+$('group').onclick = safely(async () => {
+  const r = await (await post('/api/group', {})).json();
+  if (r.error) throw new Error(r.error);
+  prompt('Share this link with friends. Your cart refreshes every 5 seconds.', `${location.origin}/group#${r.code}`);
+  clearInterval(timer); timer = setInterval(async () => draw(await tool('view_cart')), 5000);
+});
+// Stream the agent's tool steps and reply into the chat.
+$('send').onsubmit = safely(async e => {
+  e.preventDefault(); const text = $('text').value.trim();
+  if (busy) return toast('Genie is still replying');
+  if (!text) { $('text').focus(); return toast('Type what you are craving first'); }
+  busy = true; $('text').value = ''; say(text, 'me');
+  const STEPS = { search_restaurants: '🔎 Searching dishes', get_menu: '📖 Reading the menu', add_to_cart: '🛒 Updating your cart', view_cart: '🧾 Checking your cart', preview_order: '✅ Preparing your preview', place_order: '🛵 Placing your order', track_order: '📍 Tracking', cancel_order: '✖ Cancelling' };
+  try {
+    const reader = (await post('/api/chat', { text })).body.pipeThrough(new TextDecoderStream()).getReader();
+    let buf = '', live;
+    for (let c; !(c = await reader.read()).done;) {
+      const lines = (buf += c.value).split('\n'); buf = lines.pop();
+      for (const ev of lines.filter(Boolean).map(JSON.parse)) {
+        if (ev.type === 'delta') { if (!live) { say(''); live = $('log').lastChild; } live.textContent += ev.text; $('log').scrollTop = $('log').scrollHeight; }
+        if (ev.type === 'tool') { live?.remove(); live = null; say(`${STEPS[ev.name] || 'Working'} ${Object.entries(JSON.parse(ev.args || '{}')).filter(([k]) => !k.endsWith('_id')).map(([k, v]) => `${k.replaceAll('_', ' ')}: ${v}`).join(', ')}`, 'tool'); if (ev.name === 'place_order' && ev.result.includes('order_id')) track(JSON.parse(ev.result).order_id); }
+        if (ev.type === 'reply') { live?.remove(); live = null; say(ev.reply); if (spoken) speechSynthesis.speak(new SpeechSynthesisUtterance(ev.reply.replaceAll('*', ''))); spoken = false; }
+        if (ev.type === 'error') say(ev.message);
+        if (ev.type === 'handover') say('🙋 Flagged for a human.', 'tool');
+        if (ev.type === 'cart') draw(ev);
+      }
+    }
+  } finally { busy = false; }
+});
+// Voice input, using the browser's speech recognition.
+const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+$('mic').hidden = !Speech;
+$('mic').onclick = async () => {
+  try { (await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach(t => t.stop()); }
+  catch { return toast('Microphone blocked: click the icon left of the address bar, allow Microphone, then reload'); }
+  const r = new Speech(); r.lang = 'en-IN'; r.interimResults = true;
+  $('mic').classList.add('live'); $('text').placeholder = 'Listening…'; speechSynthesis.cancel();
+  r.onresult = e => { $('text').value = e.results[0][0].transcript; if (e.results[0].isFinal) { spoken = true; $('send').requestSubmit(); } };
+  r.onend = () => { $('mic').classList.remove('live'); $('text').placeholder = 'Search for dishes, restaurants or cravings'; };
+  r.onerror = e => say('Mic error: ' + e.error + '. Allow microphone access or type instead.');
+  r.start();
+};
+$('email').value = sessionStorage.getItem('e') || '';
+if (token) home();
+</script>
