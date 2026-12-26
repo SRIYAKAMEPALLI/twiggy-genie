@@ -8,11 +8,12 @@ const NUMBERS = { two: 2, three: 3, four: 4, five: 5 };
 
 // Returns null when the message needs the model (edits and follow-ups).
 export function quickSearch(user, text) {
-  const t = text.toLowerCase();
+  // "1,000" must be read as 1000, not 1.
+  const t = text.toLowerCase().replace(/(\d),(?=\d{3})/g, '$1');
   if (/\b(add|yes|swap|make|remove|cancel|track|instead|it)\b/.test(t)) return null;
 
   // Read only what the user actually said.
-  const maxPrice = Number(t.match(/(?:under|below)\s*₹?\s*(\d+)/)?.[1]) || undefined;
+  const maxPrice = Number(t.match(/(?:under|below|less than|up ?to|max(?:imum)?|within)\s*(?:₹|rs\.?|inr)?\s*(\d+)(?!\d|\s*min)/)?.[1]) || undefined;
   const maxEta = Number(t.match(/(\d+)\s*min/)?.[1]) || undefined;
   const count = t.match(/\bfor (two|three|four|five|\d)\b|\b(\d{1,2}|two|three|four|five) (?=[a-z]+ ?(biryani|dosa|paneer|rice|curry|noodle|roll|thali))/);
   const quantity = count ? Number(NUMBERS[count[1] ?? count[2]] ?? count[1] ?? count[2]) : 1;

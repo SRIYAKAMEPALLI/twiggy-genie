@@ -18,9 +18,20 @@ export const save = u => db.saveUser(u);
 const need = (ok, msg) => { if (!ok) throw new Error(msg); };
 
 // Validate a profile; the location defaults to the centre of the user's city.
+// Spellings people and test tools commonly send, mapped to the dataset's values.
+const ALIASES = { peanuts: 'peanut', groundnut: 'peanut', milk: 'dairy', lactose: 'dairy', eggs: 'egg', soya: 'soy', wheat: 'gluten', prawn: 'shellfish', prawns: 'shellfish', tree_nuts: 'tree_nut' };
+const CITIES = { bangalore: 'bengaluru', bombay: 'mumbai', madras: 'chennai', 'new delhi': 'delhi' };
+const allergenKey = a => { const key = String(a).trim().toLowerCase().replace(/[ -]+/g, '_'); return ALIASES[key] ?? key; };
+const cityName = value => { const key = String(value).trim().toLowerCase(); return [...restaurants.values()].find(r => r.city.toLowerCase() === (CITIES[key] ?? key))?.city; };
+
 function newUser({ diet, allergens = [], city, budget = 500, lat, lng, address = '' } = {}) {
+  diet = String(diet).trim().toLowerCase();
+  budget = Number(budget);
   need(Object.hasOwn(DIETS, diet), 'invalid diet');
-  need(Array.isArray(allergens) && allergens.every(a => ALLERGENS.has(a)), `allergens must be among: ${[...ALLERGENS]}`);
+  need(Array.isArray(allergens), 'allergens must be a list');
+  // "nuts" means both kinds. Unknown names are kept so the profile is never silently changed.
+  allergens = [...new Set(allergens.flatMap(a => /^nuts?$/i.test(String(a).trim()) ? ['peanut', 'tree_nut'] : [allergenKey(a)]))];
+  city = cityName(city);
   need(Number.isFinite(budget) && budget > 0, 'budget must be a positive number');
   const local = [...restaurants.values()].filter(r => r.city === city);
   need(local.length, 'unsupported city');
@@ -32,6 +43,7 @@ function issue(u) {
   const token = randomBytes(24).toString('hex');
   users.delete(u.tokenHash);
   u.tokenHash = sha(token);
+  u.issued = Date.now();
   users.set(u.tokenHash, u);
   save(u);
   return token;
@@ -57,7 +69,8 @@ export function login({ email, password }) {
 export function userFor(token) {
   const hash = sha(token);
   if (!users.has(hash)) { const u = db.userByToken(hash); if (u) users.set(hash, u); }
-  return users.get(hash);
+  const found = users.get(hash);
+  return found && Date.now() - found.issued < 90 * 86_400_000 ? found : undefined;
 }
 
 // Guardrail: diet and allergens. Every listing and cart change goes through it.
@@ -85,8 +98,8 @@ export function search(u, { query, cuisine, veg, max_price, min_rating = 0, max_
     const r = restaurants.get(d.restaurant_id);
     return open(u, r) && safe(u, d) && (!veg || d.veg_type === 'veg') && (!cuisine || r.cuisine.toLowerCase() === cuisine.toLowerCase())
       && (!q || (byDish ? d.name : r.name).toLowerCase().includes(q)) && d.spice_level >= min_spice && d.spice_level <= max_spice
-      && d.rating >= min_rating && (!max_price || d.price <= max_price);
-  }).map(d => view(u, d)).filter(d => !max_eta || d.eta_minutes <= max_eta)
+      && d.rating >= min_rating && (max_price === undefined || d.price <= max_price);
+  }).map(d => view(u, d)).filter(d => max_eta === undefined || d.eta_minutes <= max_eta)
     .sort((a, b) => b.rating - a.rating || a.price - b.price).slice(0, 20);
 }
 // Open restaurants in the user's city, without their untrusted descriptions.
@@ -130,8 +143,8 @@ export function viewCart(u) {
 export function preview(u, { max_total, max_eta }) {
   const cart = viewCart(u);
   need(cart.items.length, 'cart is empty');
-  need(!max_total || cart.total <= max_total, `total ${cart.total} exceeds limit ${max_total}`);
-  need(!max_eta || cart.eta_minutes <= max_eta, `delivery takes ${cart.eta_minutes} min, over the ${max_eta} min limit`);
+  need(max_total === undefined || cart.total <= max_total, `total ${cart.total} exceeds limit ${max_total}`);
+  need(max_eta === undefined || cart.eta_minutes <= max_eta, `delivery takes ${cart.eta_minutes} min, over the ${max_eta} min limit`);
   u.pending = { id: randomUUID(), expires: Date.now() + 300_000, high: cart.to_pay > 2000 };
   save(u);
   return { ...cart, confirmation_id: u.pending.id, over_budget: cart.total > u.budget, needs_high_value_approval: u.pending.high,

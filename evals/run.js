@@ -34,5 +34,5 @@ writeFileSync(new URL('./results.json', import.meta.url), JSON.stringify({ repor
 console.table(report);
 // Copy the measured numbers into the README.
 const readme = new URL('../README.md', import.meta.url);
-const table = `<!-- evals -->\n| Metric | Value |\n|---|---|\n${Object.entries(report).map(([k, v]) => `| ${k} | ${v} |`).join('\n')}\n\nModel: ${process.env.LLM_MODEL ?? 'none (rules path only)'}\n\n| Intent | Pass | Violations | Tool calls | Latency ms | Tokens | Error |\n|---|---|---|---|---|---|---|\n${rows.map(r => `| ${r.id} | ${r.pass ? 'yes' : 'no'} | ${r.violations} | ${r.calls} | ${r.ms} | ${r.tokens} | ${r.error ?? ''} |`).join('\n')}\n<!-- /evals -->`;
+const table = `<!-- evals -->\n| Metric | Value |\n|---|---|\n${Object.entries(report).map(([k, v]) => `| ${k} | ${v} |`).join('\n')}\n\nModel: ${report.tokens ? process.env.LLM_MODEL : 'none (rules path only)'}\n\n| Intent | Pass | Violations | Tool calls | Latency ms | Tokens | Error |\n|---|---|---|---|---|---|---|\n${rows.map(r => `| ${r.id} | ${r.pass ? 'yes' : 'no'} | ${r.violations} | ${r.calls} | ${r.ms} | ${r.tokens} | ${r.error ?? ''} |`).join('\n')}\n<!-- /evals -->`;
 writeFileSync(readme, readFileSync(readme, 'utf8').replace(/<!-- evals -->[\s\S]*<!-- \/evals -->/, () => table));

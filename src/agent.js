@@ -71,6 +71,8 @@ export async function llm(messages, tools, onDelta = () => {}) {
 const WORDS = { peanut: 'peanuts?', dairy: 'dairy|milk', egg: 'eggs?', shellfish: 'shellfish|prawns?', soy: 'soya?', gluten: 'gluten|wheat', tree_nut: 'tree[ _-]?nuts?|cashews?|almonds?' };
 // An allergy said in chat is enforced in code too. It can only make the rules stricter.
 function noteAllergies(user, text) {
+  // A general "nuts" covers peanuts and tree nuts.
+  if (/\b(no|without|allergic to) nuts\b|\bnut[ -](free|allergy)\b/i.test(text)) text += ' no peanuts, no tree nuts';
   const found = Object.entries(WORDS).filter(([name, w]) => !user.allergens.includes(name)
     && new RegExp(`\\b(no|without|allergic to|allergy to)\\s+(${w})\\b|\\b(${w})[ -]free\\b|\\b(${w})[ -]allergy`, 'i').test(text)).map(([name]) => name);
   if (!found.length) return;
@@ -81,6 +83,31 @@ function noteAllergies(user, text) {
 }
 
 // Agent loop: ask the model, run its tools, repeat until it replies.
+const COUNT = { one: 1, two: 2, three: 3, four: 4, five: 5 };
+// Multi-turn cart edits handled in code, so they work even when the model is unavailable.
+function editCart(user, text) {
+  const t = text.toLowerCase(), items = core.viewCart(user).items;
+  const count = t.match(/^make (?:it|that) (\w+)[.!]*$/)?.[1], milder = /less spicy|milder/.test(t);
+  if (!items.length || !(count || milder)) return null;
+  // The item the user named, otherwise the last one added.
+  const item = items.find(i => i.name.toLowerCase().split(' ').some(word => t.includes(word) && word !== 'spicy')) ?? items.at(-1);
+  if (count) {
+    const quantity = COUNT[count] ?? Number(count);
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 50) return null;
+    core.addToCart(user, { dish_id: item.dish_id, quantity });
+  } else {
+    const word = item.name.toLowerCase().split(' ')[0];
+    const choices = core.menu(user, { restaurant_id: item.restaurant_id }).filter(d => d.spice_level < item.spice_level);
+    const next = choices.find(d => !d.name.toLowerCase().includes(word)) ?? choices[0];
+    if (!next) return { reply: `${item.restaurant} has nothing milder than ${item.name} that is safe for you.` };
+    core.addToCart(user, { dish_id: item.dish_id, quantity: 0 });
+    core.addToCart(user, { dish_id: next.dish_id, quantity: item.quantity });
+  }
+  const p = core.preview(user, {});
+  const lines = p.items.map(i => `${i.quantity} × ${i.name}: ₹${i.price * i.quantity}`).join('\n');
+  return { id: p.confirmation_id, reply: `Updated your cart:\n${lines}\nTo pay (with GST): ₹${p.to_pay}. Reply yes to order.` };
+}
+
 export async function chat(user, text, onEvent = () => {}, model = llm) {
   if (RISK.test(text)) {
     addTicket(user.id, text);
@@ -112,6 +139,13 @@ export async function chat(user, text, onEvent = () => {}, model = llm) {
     }
     history.push({ role: 'assistant', content: reply });
     return { reply, tokens: 0 };
+  }
+  const edited = editCart(user, text.trim());
+  if (edited) {
+    if (edited.id) awaiting.set(user, edited.id);
+    history.push({ role: 'assistant', content: edited.reply });
+    onEvent({ type: 'tool', name: 'add_to_cart', args: '{}', result: 'ok' });
+    return { reply: edited.reply, tokens: 0 };
   }
   // A request with no food, taste or price in it gets exactly one question.
   if (/^(i want |get me |order )?(something|anything)( nice| good| tasty)?( to eat)?[.!]*$/i.test(text.trim())) {

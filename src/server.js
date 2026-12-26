@@ -50,6 +50,16 @@ export function rpc(user, { id, method, params = {} }) {
 // REST Commerce API: the same handlers as the MCP tools, so rules cannot differ.
 const REST = { 'GET /api/dishes': 'search_restaurants', 'GET /api/menu': 'get_menu', 'GET /api/cart': 'view_cart', 'POST /api/cart': 'add_to_cart',
   'POST /api/orders/preview': 'preview_order', 'POST /api/orders': 'place_order', 'GET /api/orders': 'track_order', 'POST /api/orders/cancel': 'cancel_order' };
+// Slow down password guessing and model abuse: 20 account or chat requests per address per minute.
+const attempts = new Map();
+function limited(req) {
+  const key = `${req.headers['x-forwarded-for']?.split(',').at(-1) ?? req.socket.remoteAddress}:${Math.floor(Date.now() / 60_000)}`;
+  if (attempts.size > 10_000) attempts.clear();
+  attempts.set(key, (attempts.get(key) ?? 0) + 1);
+  return attempts.get(key) > 20;
+}
+// MCP requirement: refuse browser requests coming from another site (DNS rebinding).
+const foreign = req => req.headers.origin && URL.parse(req.headers.origin)?.host !== req.headers.host;
 export const server = createServer(async (req, res) => {
   const send = (code, body) => res.writeHead(code, { 'content-type': 'application/json' }).end(body && JSON.stringify(body));
   if (req.method === 'GET' && req.url === '/') return res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }).end(readFileSync(new URL('../public/index.html', import.meta.url)));
@@ -86,6 +96,9 @@ export const server = createServer(async (req, res) => {
       return send(200, { code: x.startGroup(user) });
     } catch (e) { return send(400, { error: e.message }); }
   }
+  if (/^\/mcp(\/|\?.*)?$/.test(req.url)) req.url = '/mcp';
+  if (req.url === '/mcp' && foreign(req)) return send(403, { error: 'origin not allowed' });
+  if (/^\/api\/(login|signup|chat)$/.test(req.url) && limited(req)) return send(429, { error: 'too many attempts, wait a minute' });
   const link = new URL(req.url, 'http://local'), tool = REST[`${req.method} ${link.pathname}`];
   if (tool) {
     try {

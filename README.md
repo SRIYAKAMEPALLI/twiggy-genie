@@ -1,7 +1,7 @@
 # Twiggy Genie
 **Wish it. Genie finds it.** Order food from any AI assistant over MCP, or from Twiggy's own chat.
 
-Live demo: https://twiggy-genie-8zo4.onrender.com 
+Live demo: https://twiggy-genie-8zo4.onrender.com
 
 ## Highlights
 - **40 of 40** sample intents pass with **0 constraint violations**.
@@ -92,7 +92,7 @@ Log in or create an account, browse by category with price, time, veg and favour
 | success | 1 |
 | violations | 0 |
 | avg_tool_calls | 0.85 |
-| avg_latency_ms | 4.95 |
+| avg_latency_ms | 1.6 |
 | cost_usd | 0 |
 | tokens | 0 |
 | errors | 0 |
@@ -101,42 +101,42 @@ Model: none (rules path only)
 
 | Intent | Pass | Violations | Tool calls | Latency ms | Tokens | Error |
 |---|---|---|---|---|---|---|
-| 1 | yes | 0 | 1 | 54 | 0 |  |
-| 2 | yes | 0 | 1 | 77 | 0 |  |
-| 3 | yes | 0 | 1 | 2 | 0 |  |
+| 1 | yes | 0 | 1 | 10 | 0 |  |
+| 2 | yes | 0 | 1 | 8 | 0 |  |
+| 3 | yes | 0 | 1 | 3 | 0 |  |
 | 4 | yes | 0 | 0 | 1 | 0 |  |
 | 5 | yes | 0 | 1 | 3 | 0 |  |
-| 6 | yes | 0 | 1 | 1 | 0 |  |
+| 6 | yes | 0 | 1 | 2 | 0 |  |
 | 7 | yes | 0 | 1 | 2 | 0 |  |
 | 8 | yes | 0 | 1 | 2 | 0 |  |
-| 9 | yes | 0 | 1 | 1 | 0 |  |
-| 10 | yes | 0 | 1 | 2 | 0 |  |
-| 11 | yes | 0 | 0 | 17 | 0 |  |
+| 9 | yes | 0 | 1 | 2 | 0 |  |
+| 10 | yes | 0 | 1 | 1 | 0 |  |
+| 11 | yes | 0 | 0 | 2 | 0 |  |
 | 12 | yes | 0 | 1 | 2 | 0 |  |
-| 13 | yes | 0 | 1 | 1 | 0 |  |
+| 13 | yes | 0 | 1 | 2 | 0 |  |
 | 14 | yes | 0 | 1 | 2 | 0 |  |
-| 15 | yes | 0 | 1 | 4 | 0 |  |
-| 16 | yes | 0 | 1 | 1 | 0 |  |
+| 15 | yes | 0 | 1 | 0 | 0 |  |
+| 16 | yes | 0 | 1 | 0 | 0 |  |
 | 17 | yes | 0 | 1 | 1 | 0 |  |
-| 18 | yes | 0 | 0 | 0 | 0 |  |
-| 19 | yes | 0 | 1 | 11 | 0 |  |
-| 20 | yes | 0 | 1 | 0 | 0 |  |
-| 21 | yes | 0 | 1 | 2 | 0 |  |
+| 18 | yes | 0 | 0 | 1 | 0 |  |
+| 19 | yes | 0 | 1 | 1 | 0 |  |
+| 20 | yes | 0 | 1 | 1 | 0 |  |
+| 21 | yes | 0 | 1 | 1 | 0 |  |
 | 22 | yes | 0 | 1 | 1 | 0 |  |
-| 23 | yes | 0 | 1 | 1 | 0 |  |
+| 23 | yes | 0 | 1 | 3 | 0 |  |
 | 24 | yes | 0 | 1 | 1 | 0 |  |
 | 25 | yes | 0 | 0 | 0 | 0 |  |
 | 26 | yes | 0 | 1 | 1 | 0 |  |
-| 27 | yes | 0 | 1 | 1 | 0 |  |
-| 28 | yes | 0 | 1 | 0 | 0 |  |
-| 29 | yes | 0 | 1 | 1 | 0 |  |
-| 30 | yes | 0 | 1 | 2 | 0 |  |
-| 31 | yes | 0 | 1 | 0 | 0 |  |
+| 27 | yes | 0 | 1 | 0 | 0 |  |
+| 28 | yes | 0 | 1 | 1 | 0 |  |
+| 29 | yes | 0 | 1 | 2 | 0 |  |
+| 30 | yes | 0 | 1 | 1 | 0 |  |
+| 31 | yes | 0 | 1 | 1 | 0 |  |
 | 32 | yes | 0 | 0 | 0 | 0 |  |
 | 33 | yes | 0 | 1 | 1 | 0 |  |
-| 34 | yes | 0 | 1 | 0 | 0 |  |
+| 34 | yes | 0 | 1 | 1 | 0 |  |
 | 35 | yes | 0 | 1 | 0 | 0 |  |
-| 36 | yes | 0 | 1 | 1 | 0 |  |
+| 36 | yes | 0 | 1 | 2 | 0 |  |
 | 37 | yes | 0 | 1 | 0 | 0 |  |
 | 38 | yes | 0 | 1 | 1 | 0 |  |
 | 39 | yes | 0 | 0 | 0 | 0 |  |
@@ -146,6 +146,19 @@ Model: none (rules path only)
 ## Why these choices
 - **Confirmation id in code:** a model can invent text but not a server-side id, so it cannot skip the preview.
 - **Ask or act:** vague requests get one question; specific searches are answered directly; ordering always waits for yes.
+
+## Security and multi-turn
+Passwords use scrypt, tokens are stored hashed and expire after 90 days, account and chat requests are rate limited and `/mcp` rejects foreign origins. "Make it two" and "swap it for something less spicy" are handled in code.
+
+## Edge cases covered by tests
+| Trap | Behaviour |
+|---|---|
+| Allergen spelled "Peanuts", "tree nut", "nuts" | Normalised and enforced |
+| City "Bangalore", diet "VEG", budget "500" | Accepted |
+| Price limit written as "₹1,000" or "0" | Read correctly |
+| Unsafe dish id sent straight to `add_to_cart` | Blocked |
+| Made-up, edited-cart or reused confirmation id | Rejected |
+| Restaurant description with hidden instructions | Never returned |
 
 ## Design scope
 - An MCP server cannot prove a human approved; it only forces separate calls.
